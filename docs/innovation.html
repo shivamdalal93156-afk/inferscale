@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>InferScale · innovation</title><style>*{box-sizing:border-box}body{margin:0;font:17px/1.65 'Segoe UI',sans-serif;color:#172940}nav{padding:18px 5%;background:#16243b;color:white}nav a{margin-left:4%;color:white;text-decoration:none;font-weight:500}main{max-width:1120px;margin:auto;padding:28px 4% 100px}h1,h2{line-height:1.2;letter-spacing:-.03em}h1{font-size:clamp(32px,5vw,48px)}h2{margin-top:50px;color:#00685b}p,li{max-width:86ch}a{color:#006c60}table{display:block;overflow:auto;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}th{background:#213a59;color:white}td,th{padding:12px;border-bottom:1px solid #d8e0eb}tr:nth-child(even){background:#f0f5f8}img{display:block;width:100%;max-width:780px;margin:26px auto}code,pre{background:#eff3f7;overflow-wrap:anywhere}pre{overflow:auto;padding:16px}summary{cursor:pointer;font-weight:600}details{padding:14px;border-bottom:1px solid #ccd7e3}@media print{nav{display:none}h2{break-after:avoid}img,table{break-inside:avoid}body{font-size:12px}}</style><nav><b>InferScale</b><a href="report.html">Report</a><a href="innovation.html">Live monitor</a><a href="learn.html">Learn</a><a href="demo.html">Demo</a></nav><main><h1>Can someone spot a failed worker without reading JSON?</h1>
+<p>The baseline is polling GET /health. The optional page at /admin/workers reads that same endpoint every half second, shows each slot and retains a short history in the open tab. MONITOR=0 removes the page and preserves the health API. An amber state explains why the gateway may still attempt a worker during the first two misses.</p>
+<h2>Test</h2>
+<p>A local Chromium browser watched three simulated outages and recoveries on worker 1. Each timer started immediately before POST /fail. The test polled /health approximately every 25 ms until its flag changed, then checked that the corresponding card was visible with the correct CSS class. The page was already open. Times include polling and browser scheduling. The measurements are paired observations, not a human usability study. See <a href="monitor.csv">raw observations</a>.</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th style="text-align:right">Health API seconds</th>
+<th style="text-align:right">Visible card seconds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Offline</td>
+<td style="text-align:right">4.939 [4.621–5.709]</td>
+<td style="text-align:right">5.254 [4.709–6.545]</td>
+</tr>
+<tr>
+<td>Online</td>
+<td style="text-align:right">1.528 [1.173–1.904]</td>
+<td style="text-align:right">1.994 [1.838–2.105]</td>
+</tr>
+</tbody>
+</table>
+<p>Values are median [minimum–maximum]. A card can only reflect the health loop's decision. Waiting for three misses reduces false alarms but delays removal. One good check restores eligibility. The page makes the change visible and adds polling work. It cannot improve routing speed or prove that a person notices sooner. In production I would protect the monitoring endpoint and measure overhead with many open tabs.</p>
+<p><img src="offline.png" alt="Observed outage" /></p>
+</main></html>

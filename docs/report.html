@@ -1,0 +1,153 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>InferScale · report</title><style>*{box-sizing:border-box}body{margin:0;font:17px/1.65 'Segoe UI',sans-serif;color:#172940}nav{padding:18px 5%;background:#16243b;color:white}nav a{margin-left:4%;color:white;text-decoration:none;font-weight:500}main{max-width:1120px;margin:auto;padding:28px 4% 100px}h1,h2{line-height:1.2;letter-spacing:-.03em}h1{font-size:clamp(32px,5vw,48px)}h2{margin-top:50px;color:#00685b}p,li{max-width:86ch}a{color:#006c60}table{display:block;overflow:auto;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}th{background:#213a59;color:white}td,th{padding:12px;border-bottom:1px solid #d8e0eb}tr:nth-child(even){background:#f0f5f8}img{display:block;width:100%;max-width:780px;margin:26px auto}code,pre{background:#eff3f7;overflow-wrap:anywhere}pre{overflow:auto;padding:16px}summary{cursor:pointer;font-weight:600}details{padding:14px;border-bottom:1px solid #ccd7e3}@media print{nav{display:none}h2{break-after:avoid}img,table{break-inside:avoid}body{font-size:12px}}</style><nav><b>InferScale</b><a href="report.html">Report</a><a href="innovation.html">Live monitor</a><a href="learn.html">Learn</a><a href="demo.html">Demo</a></nav><main><h1>InferScale | Benchmark report</h1>
+<p>These are local mock workers. The numbers describe gateway behavior on this machine and cannot predict GPU performance. Each cell gives the median [minimum–maximum] across 3 run(s). See benchmarks/results/SCENARIO-RUN for settings.json and raw.csv. Raw times are in seconds except ttft in milliseconds.</p>
+<h2>1 · Which routing rule shortens the tail?</h2>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th style="text-align:right">tok/s</th>
+<th style="text-align:right">P50 ms</th>
+<th style="text-align:right">P95 ms</th>
+<th style="text-align:right">P95 total s</th>
+<th style="text-align:right">Count gap</th>
+<th style="text-align:right">Success %</th>
+<th style="text-align:right">503</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>routing-16-round-robin</td>
+<td style="text-align:right">299.26 [299.19–300.92]</td>
+<td style="text-align:right">61.77 [61.62–61.79]</td>
+<td style="text-align:right">75.78 [66.66–75.85]</td>
+<td style="text-align:right">2.83 [2.82–2.85]</td>
+<td style="text-align:right">3 [0–6]</td>
+<td style="text-align:right">100.00 [100.00–100.00]</td>
+<td style="text-align:right">0 [0–0]</td>
+</tr>
+<tr>
+<td>routing-16-least-connections</td>
+<td style="text-align:right">304.19 [304.02–304.26]</td>
+<td style="text-align:right">61.38 [61.35–61.46]</td>
+<td style="text-align:right">64.44 [64.26–74.27]</td>
+<td style="text-align:right">2.56 [2.56–2.57]</td>
+<td style="text-align:right">50 [39–72]</td>
+<td style="text-align:right">100.00 [100.00–100.00]</td>
+<td style="text-align:right">0 [0–0]</td>
+</tr>
+<tr>
+<td>routing-64-round-robin</td>
+<td style="text-align:right">377.23 [375.79–377.28]</td>
+<td style="text-align:right">1750.51 [1738.63–1761.57]</td>
+<td style="text-align:right">1942.92 [1919.28–2031.46]</td>
+<td style="text-align:right">4.76 [4.75–4.79]</td>
+<td style="text-align:right">30 [19–52]</td>
+<td style="text-align:right">100.00 [100.00–100.00]</td>
+<td style="text-align:right">0 [0–0]</td>
+</tr>
+<tr>
+<td>routing-64-least-connections</td>
+<td style="text-align:right">377.18 [376.91–377.24]</td>
+<td style="text-align:right">1751.27 [1748.48–1755.23]</td>
+<td style="text-align:right">1936.84 [1934.95–1941.83]</td>
+<td style="text-align:right">4.76 [4.76–4.78]</td>
+<td style="text-align:right">11 [7–51]</td>
+<td style="text-align:right">100.00 [100.00–100.00]</td>
+<td style="text-align:right">0 [0–0]</td>
+</tr>
+</tbody>
+</table>
+<p><img src="routing.png" alt="Routing comparison" /></p>
+<p>At 64 users the lower median P95 selected <strong>least-connections</strong> for the remaining experiments. The signed change from round-robin to least-connections was -0.31%. Compare the ranges before interpreting small differences. A low count gap measures assignment balance, while a long answer can occupy a slot for six short answers.</p>
+<h2>2 · What does caching change?</h2>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th style="text-align:right">Hit %</th>
+<th style="text-align:right">P50 ms</th>
+<th style="text-align:right">P95 ms</th>
+<th style="text-align:right">tok/s</th>
+<th style="text-align:right">Sent</th>
+<th style="text-align:right">Reached workers</th>
+<th style="text-align:right">P95 total s</th>
+<th style="text-align:right">503</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cache-0</td>
+<td style="text-align:right">0.00 [0.00–0.00]</td>
+<td style="text-align:right">234.10 [233.75–291.76]</td>
+<td style="text-align:right">888.16 [871.12–892.74]</td>
+<td style="text-align:right">377.35 [377.05–377.61]</td>
+<td style="text-align:right">2850 [2847–2852]</td>
+<td style="text-align:right">2850 [2847–2852]</td>
+<td style="text-align:right">1.83 [1.81–1.83]</td>
+<td style="text-align:right">0 [0–0]</td>
+</tr>
+<tr>
+<td>cache-1</td>
+<td style="text-align:right">0.00 [0.00–0.04]</td>
+<td style="text-align:right">248.88 [229.17–250.97]</td>
+<td style="text-align:right">933.51 [914.82–963.84]</td>
+<td style="text-align:right">377.52 [377.15–377.55]</td>
+<td style="text-align:right">2852 [2846–2853]</td>
+<td style="text-align:right">2851 [2846–2853]</td>
+<td style="text-align:right">1.87 [1.86–1.91]</td>
+<td style="text-align:right">0 [0–0]</td>
+</tr>
+</tbody>
+</table>
+<p><img src="cache.png" alt="Cache comparison" /></p>
+<p>0 means off and 1 means on. At 32 users, median throughput changed by +0.05%. Three of every ten submitted prompts repeat within each complete block. A repeat can still miss when the original stream is unfinished. Hit percentage measures avoided worker calls per request. Total calls also depend on how many requests users can send in the window.</p>
+<p>Across all cache-enabled runs the total was <strong>1 cache hit(s) in 8551 requests</strong>. The workload issues duplicates just seven submissions after their originals, so concurrent misses are possible. The gateway does not combine equivalent requests already in progress.</p>
+<h2>3 · What breaks during an outage?</h2>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th style="text-align:right">Detection s</th>
+<th style="text-align:right">Pre-text losses</th>
+<th style="text-align:right">Mid-stream losses</th>
+<th style="text-align:right">Retry OK</th>
+<th style="text-align:right">Fault P95 ms</th>
+<th style="text-align:right">Recovery s</th>
+<th style="text-align:right">503</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fault-kill</td>
+<td style="text-align:right">6.95 [6.89–7.03]</td>
+<td style="text-align:right">0 [0–0]</td>
+<td style="text-align:right">4 [4–5]</td>
+<td style="text-align:right">27 [27–28]</td>
+<td style="text-align:right">2528.16 [2468.42–2541.64]</td>
+<td style="text-align:right">3.00 [1.07–3.14]</td>
+<td style="text-align:right">0 [0–0]</td>
+</tr>
+<tr>
+<td>fault-fail</td>
+<td style="text-align:right">5.71 [5.46–5.99]</td>
+<td style="text-align:right">0 [0–0]</td>
+<td style="text-align:right">4 [4–5]</td>
+<td style="text-align:right">94 [90–98]</td>
+<td style="text-align:right">2063.85 [2056.81–2074.18]</td>
+<td style="text-align:right">0.81 [0.57–1.08]</td>
+<td style="text-align:right">0 [0–0]</td>
+</tr>
+</tbody>
+</table>
+<p><img src="fault.png" alt="Kill timeline" /></p>
+<p>Offered rate was 16.508 requests/s, 70% of the selected policy’s median completed requests/s at 64 users. One line per run. A kill terminates the worker process. The fail switch rejects new work and cuts active streams short. Successful retries are counted across the run. Once output starts, clients receive an interruption instead of a second answer. Recovery measures the interval from restart instruction to healthy status, not full throughput recovery.</p>
+<h2>Method and limitations</h2>
+<p>Three workers with eight slots each and a base token delay of 20 ms. Each token waits 20 × (1 + active/4) ms plus scheduling overhead. Routing used 80% 8-token and 20% 48-token replies. Cache runs used 16-token replies. Clients immediately replace completed requests except in the fixed-rate fault test. Warm-up lasted 20 s and drained before measurement. Routing and cache windows lasted 120 s. Fault windows lasted 180 s with interruption halfway through.</p>
+<p>Throughput counts text events received inside the window, including replayed tokens. Other request statistics follow requests started in the window through completion. Percentiles use nearest rank. TTFT includes streams with text and total latency uses completed streams. Success requires [DONE]. Worker counts use the final assigned worker. Fault P95 groups by request start from injection through observed recovery. Health transitions are sampled via /health every 50 ms plus HTTP overhead. Timings therefore include observation delay. Empty values mean no sample. The client and workers share one host. Three runs show variability but cannot establish statistical significance.</p>
+<h2>Assistance</h2>
+<p>OpenAI Codex generated the implementation, tests, experiment scripts, analysis and explanatory material and ran local checks. The project brief supplied the architecture and experimental design. See requirements.txt for direct packages. Personal changes, independent checks and presentation practice should be documented separately.</p>
+<h2>Supplemental cache check</h2>
+<p>In a separate diagnostic, 70 unique prompts finished before 30 repeats were submitted. <strong>30 of 30 repeats hit</strong> with caching enabled. This verifies reuse after completion. This one check uses a different arrival pattern and is excluded from the three-run results. See <a href="cache-control.csv">raw data</a> and run <code>python -m benchmarks.cache_control</code> to reproduce it.</p>
+<h2>Run notes</h2>
+<p>All 24 timed trials used the baseline revision in the settings files. Dashboard and testing work took place separately on the same laptop, including a short load check during the first 16-user least-connections trial. Background work may have added noise. The fault runs used an arrival rate, so users=0 in their settings means there was no fixed user pool. Process termination can add a connection timeout to a health probe. Allow for that when comparing detection time against the nominal six seconds. See benchmarks/results/run.log for gateway transitions and <a href="innovation.html">the monitor study</a> for browser observations.</p>
+</main></html>

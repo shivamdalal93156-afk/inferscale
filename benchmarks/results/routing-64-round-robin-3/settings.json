@@ -1,0 +1,16 @@
+{
+  "commit": "3ba601496a8df5cd6cf7fc7c0966510935cfd732",
+  "workers": 3,
+  "model": "mock",
+  "policy": "round-robin",
+  "users": 64,
+  "cache": false,
+  "fault": "",
+  "rate": null,
+  "warm": 20,
+  "duration": 120,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "p95": 1942.9213999974309,
+  "rps": 23.583333333333332
+}

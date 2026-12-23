@@ -189,6 +189,8 @@ At 64 users the lower median P95 selected **{best}** for the remaining experimen
 
 0 means off and 1 means on. At 32 users, median throughput changed by {100 * (med("cache-1", "tokens") / med("cache-0", "tokens") - 1):+.2f}%. Three of every ten submitted prompts repeat within each complete block. A repeat can still miss when the original stream is unfinished. Hit percentage measures avoided worker calls per request. Total calls also depend on how many requests users can send in the window.
 
+Across all cache-enabled runs the total was **{sum(int(row["hit"]) for _, _, rows in groups["cache-1"] for row in rows)} cache hit(s) in {sum(len(rows) for _, _, rows in groups["cache-1"])} requests**. The workload issues duplicates just seven submissions after their originals, so concurrent misses are possible. The gateway does not combine equivalent requests already in progress.
+
 ## 3 · What breaks during an outage?
 
 {table(faults, dict(detect="Detection s", before="Pre-text losses", mid="Mid-stream losses", retried="Retry OK", during="Fault P95 ms", recover="Recovery s", busy="503"))}
@@ -207,5 +209,20 @@ Throughput counts text events received inside the window, including replayed tok
 
 OpenAI Codex generated the implementation, tests, experiment scripts, analysis and explanatory material and ran local checks. The project brief supplied the architecture and experimental design. See requirements.txt for direct packages. Personal changes, independent checks and presentation practice should be documented separately.
 """
+if (docs / "cache-control.csv").exists():
+    with (docs / "cache-control.csv").open() as f:
+        control = list(csv.DictReader(f))
+    replay = [r for r in control if r["cache_enabled"] == "1" and r["repeat"] == "True"]
+    report += f"""
+## Supplemental cache check
+
+In a separate diagnostic, 70 unique prompts finished before 30 repeats were submitted. **{sum(r["outcome"] == "HIT" for r in replay)} of {len(replay)} repeats hit** with caching enabled. This verifies reuse after completion. This one check uses a different arrival pattern and is excluded from the three-run results. See [raw data](cache-control.csv) and run `python -m benchmarks.cache_control` to reproduce it.
+"""
+if (out / "run.log").exists():
+    report += """
+## Run notes
+
+All 24 timed trials used the baseline revision in the settings files. Dashboard and testing work took place separately on the same laptop, including a short load check during the first 16-user least-connections trial. Background work may have added noise. The fault runs used an arrival rate, so users=0 in their settings means there was no fixed user pool. Process termination can add a connection timeout to a health probe. Allow for that when comparing detection time against the nominal six seconds. See benchmarks/results/run.log for gateway transitions and [the monitor study](innovation.md) for browser observations.
+"""
 (docs / "report.md").write_text(report, encoding="utf8")
-print(report)
+print("Saved", docs / "report.md")

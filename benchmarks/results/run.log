@@ -1,0 +1,36 @@
+Wed Dec 23 20:04:13 2026 routing-16-round-robin-1 round-robin 16
+Wed Dec 23 20:06:40 2026 routing-16-least-connections-1 least-connections 16
+Wed Dec 23 20:09:06 2026 routing-64-round-robin-1 round-robin 64
+Wed Dec 23 20:11:37 2026 routing-64-least-connections-1 least-connections 64
+Wed Dec 23 20:14:07 2026 routing-16-round-robin-2 round-robin 16
+Wed Dec 23 20:16:34 2026 routing-16-least-connections-2 least-connections 16
+Wed Dec 23 20:18:59 2026 routing-64-round-robin-2 round-robin 64
+Wed Dec 23 20:21:30 2026 routing-64-least-connections-2 least-connections 64
+Wed Dec 23 20:24:00 2026 routing-16-round-robin-3 round-robin 16
+Wed Dec 23 20:26:27 2026 routing-16-least-connections-3 least-connections 16
+Wed Dec 23 20:28:53 2026 routing-64-round-robin-3 round-robin 64
+Wed Dec 23 20:31:23 2026 routing-64-least-connections-3 least-connections 64
+Wed Dec 23 20:33:53 2026 cache-0-1 least-connections 32
+Wed Dec 23 20:36:18 2026 cache-1-1 least-connections 32
+Wed Dec 23 20:38:44 2026 cache-0-2 least-connections 32
+Wed Dec 23 20:41:09 2026 cache-1-2 least-connections 32
+Wed Dec 23 20:43:34 2026 cache-0-3 least-connections 32
+Wed Dec 23 20:45:59 2026 cache-1-3 least-connections 32
+Wed Dec 23 20:48:24 2026 fault-kill-1 least-connections 0
+{"time": 1798039225.1835508, "worker": "w1", "healthy": false}
+{"time": 1798039264.3197339, "worker": "w1", "healthy": true}
+Wed Dec 23 20:51:50 2026 fault-fail-1 least-connections 0
+{"time": 1798039429.9982443, "worker": "w1", "healthy": false}
+{"time": 1798039470.0982358, "worker": "w1", "healthy": true}
+Wed Dec 23 20:55:16 2026 fault-kill-2 least-connections 0
+{"time": 1798039638.385016, "worker": "w1", "healthy": false}
+{"time": 1798039679.5015888, "worker": "w1", "healthy": true}
+Wed Dec 23 20:58:43 2026 fault-fail-2 least-connections 0
+{"time": 1798039844.4745588, "worker": "w1", "healthy": false}
+{"time": 1798039884.563029, "worker": "w1", "healthy": true}
+Wed Dec 23 21:02:10 2026 fault-kill-3 least-connections 0
+{"time": 1798040052.7327385, "worker": "w1", "healthy": false}
+{"time": 1798040093.8220346, "worker": "w1", "healthy": true}
+Wed Dec 23 21:05:37 2026 fault-fail-3 least-connections 0
+{"time": 1798040259.2134612, "worker": "w1", "healthy": false}
+{"time": 1798040299.323951, "worker": "w1", "healthy": true}

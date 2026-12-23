@@ -1,0 +1,20 @@
+{
+  "commit": "3ba601496a8df5cd6cf7fc7c0966510935cfd732",
+  "workers": 3,
+  "model": "mock",
+  "policy": "least-connections",
+  "users": 0,
+  "cache": false,
+  "fault": "fail",
+  "rate": 16.508333333333333,
+  "warm": 20,
+  "duration": 180,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "down": 90.00478559999829,
+  "detected": 95.4611608999985,
+  "restart": 135.01595969999835,
+  "restored": 135.58709720000115,
+  "p95": 1777.9279999995197,
+  "rps": 16.416666666666668
+}
