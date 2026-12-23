@@ -8,7 +8,31 @@ A local streaming gateway with three mock AI servers. It shares requests, waits 
 
 [Learn from zero](docs/learn.md) · [Benchmark report](docs/report.md) · [Live monitor experiment](docs/innovation.md) · [Demo](docs/demo.md) · [Personal log](docs/weekly-log.md)
 
-![Live monitor during a simulated failure](docs/offline.png)
+## Dashboard tour
+
+These screenshots come from a local run with three mock workers. The [public replay](https://inferscale-replay.vercel.app) shows a separate recorded benchmark.
+
+![Twelve active requests distributed across three workers in the dark dashboard](docs/screenshots/routing.png)
+
+### Failure and recovery
+
+| Worker 1 offline | Worker 1 back online |
+| --- | --- |
+| [![Worker 1 marked offline while the other workers handle eight requests](docs/screenshots/outage.png)](docs/screenshots/outage.png) | [![Light dashboard showing all three workers available again](docs/screenshots/recovery.png)](docs/screenshots/recovery.png) |
+| After three missed checks, the gateway routes new requests to workers 2 and 3. | One successful check restores worker 1. The event history retains the outage. |
+
+### Request activity
+
+The chart tracks active and queued requests while the tab is open. The peaks below came from successive batches of test requests.
+
+![One minute of request activity during the local test](docs/screenshots/activity.png)
+
+<details>
+<summary>View the mobile dashboard</summary>
+
+<img src="docs/screenshots/mobile.png" width="320" alt="Gateway counters and routing diagram on a phone-sized screen">
+
+</details>
 
 ## Developer setup in PowerShell
 
