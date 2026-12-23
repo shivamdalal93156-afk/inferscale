@@ -1,0 +1,25 @@
+x-worker: &worker
+  build: .
+  command: python -m uvicorn mock_worker.main:app --host 0.0.0.0
+services:
+  w1:
+    <<: *worker
+    ports: ["127.0.0.1:8001:8000"]
+  w2:
+    <<: *worker
+    ports: ["127.0.0.1:8002:8000"]
+  w3:
+    <<: *worker
+    ports: ["127.0.0.1:8003:8000"]
+  gateway:
+    build: .
+    depends_on: [w1,w2,w3]
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["./logs:/app/logs"]
+    environment:
+      API_KEY: ${API_KEY:?Set API_KEY}
+      POLICY: ${POLICY:-least-connections}
+      CACHE: ${CACHE:-1}
+      W1_URL: http://w1:8000
+      W2_URL: http://w2:8000
+      W3_URL: http://w3:8000

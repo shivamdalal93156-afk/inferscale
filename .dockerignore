@@ -1,0 +1,5 @@
+*
+!gateway/**
+!mock_worker/**
+!config/**
+!runtime.txt
