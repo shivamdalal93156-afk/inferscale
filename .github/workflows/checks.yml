@@ -13,10 +13,14 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: ruff check .
       - run: python -m pytest -q
+      - run: python -m scripts.build_site
       - name: Compose smoke test
         run: |
           export API_KEY="$(python -c 'import secrets; print(secrets.token_hex())')"
           docker compose up --build -d
-          curl --retry 20 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8000/health
+          for port in 8001 8002 8003 8000; do
+            curl --retry 25 --retry-all-errors --retry-delay 1 --max-time 3 -fsS "http://127.0.0.1:$port/health"
+          done
           sh scripts/smoke_test.sh | grep -F '[DONE]'
           docker compose down
+
