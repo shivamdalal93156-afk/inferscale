@@ -7,3 +7,8 @@ logs/
 .ruff_cache/
 benchmarks/preview/
 benchmarks/my-runs/
+.vercel/
+.env.*
+!.env.example
+.venv-*/
+site-build/
