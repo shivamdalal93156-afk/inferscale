@@ -1,5 +1,7 @@
 # InferScale
 
+[Try the recorded outage](https://inferscale-replay.vercel.app) · [Deployment guide](docs/deployment.md) · [Test workflow](.github/workflows/checks.yml)
+
 A local streaming gateway with three mock AI servers. It shares requests, waits briefly when full, retries early failures, caches complete deterministic streams and exposes operational measurements. The mock produces numbered text tokens. No model download, GPU or account is needed.
 
 **Start on Windows** — install Python 3.14, extract the project, then double-click **Start.cmd**. The first launch installs runtime packages in a project-local virtual environment and opens the [worker monitor](http://127.0.0.1:8000/admin/workers). Keep the console open. Press Ctrl+C there to stop. The displayed Bearer value is private and temporary unless you set API_KEY.
@@ -110,5 +112,5 @@ Unset RESULTS_DIR to return to the bundled measurements. The timed runner uses H
 
 ## Submission notes
 
-The implementation, documentation and measurements were produced with OpenAI Codex assistance. Review the [personal log](docs/weekly-log.md), reproduce the results, explain changes in your own words and disclose assistance. Local commits document implementation stages. No personal hours or four-week history were invented. No GitHub publication is implied.
+The implementation, documentation and measurements were produced with OpenAI Codex assistance. Review the [personal log](docs/weekly-log.md), reproduce the results, explain changes in your own words and disclose assistance. Local commits document implementation stages. No personal hours or four-week history were invented. The interactive replay is hosted separately from the local gateway.
 
