@@ -17,6 +17,7 @@ class Worker:
     healthy: bool = True
     misses: int = 0
     failures: int = 0
+    last_error: str = ""
 
     def mark(self, ok):
         self.misses = 0 if ok else self.misses + 1
@@ -40,8 +41,12 @@ def load():
 async def monitor(scheduler, client):
     async def probe(w):
         try:
-            ok = (await client.get(w.url + "/health", timeout=1)).is_success
-        except httpx.HTTPError:
+            response = await client.get(w.url + "/health", timeout=1)
+            ok = response.is_success
+            if not ok:
+                w.last_error = f"HTTP {response.status_code}"
+        except httpx.HTTPError as exc:
+            w.last_error = type(exc).__name__
             ok = False
         w.mark(ok)
 

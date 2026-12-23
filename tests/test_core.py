@@ -1,8 +1,11 @@
-import asyncio, pytest
+import asyncio
+
+import pytest
+
+from gateway.cache import create, key
+from gateway.policies import least_connections, round_robin
 from gateway.pool import Worker
-from gateway.scheduler import Scheduler, Busy
-from gateway.policies import round_robin, least_connections
-from gateway.cache import key, create
+from gateway.scheduler import Busy, Scheduler
 
 
 def test_policies():

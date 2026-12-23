@@ -1,6 +1,10 @@
-import httpx, time, json
-from cluster import Cluster
+import json
+import time
+
+import httpx
 from openai import OpenAI
+
+from cluster import Cluster
 
 
 def test_live(tmp_path):

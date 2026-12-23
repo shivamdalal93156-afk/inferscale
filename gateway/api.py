@@ -1,9 +1,12 @@
+import os
 import secrets
 import time
 import uuid
+from pathlib import Path
 
-from fastapi import APIRouter, Request, Response
-from fastapi.responses import JSONResponse
+from fastapi import APIRouter, Request, Response, Security
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.security import HTTPBearer
 from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 
 from . import metrics
@@ -11,6 +14,12 @@ from .proxy import Relay
 from .schemas import Chat
 
 router = APIRouter()
+
+if os.getenv("MONITOR", "1") == "1":
+
+    @router.get("/admin/workers")
+    async def dashboard():
+        return FileResponse(Path(__file__).with_name("status.html"))
 
 
 def authorized(request):
@@ -27,7 +36,14 @@ async def health(request: Request):
         "policy": s.policy,
         "waiting": s.waiting,
         "workers": {
-            w.name: dict(healthy=w.healthy, inflight=w.inflight, failures=w.failures)
+            w.name: dict(
+                healthy=w.healthy,
+                inflight=w.inflight,
+                failures=w.failures,
+                limit=w.limit,
+                misses=w.misses,
+                last_error=w.last_error,
+            )
             for w in s.workers
         },
     }
@@ -73,12 +89,9 @@ async def models(request: Request):
                 }
             },
         },
-        "parameters": [
-            {"in": "header", "name": "Authorization", "schema": {"type": "string"}}
-        ],
     },
 )
-async def chat(request: Request):
+async def chat(request: Request, token=Security(HTTPBearer(auto_error=False))):
     start = time.monotonic()
     row = dict(
         id=uuid.uuid4().hex, status=499, cache="BYPASS", queue=0, retries=0, worker=None
@@ -96,6 +109,8 @@ async def chat(request: Request):
     try:
         body = await request.json()
         Chat.model_validate(body, strict=True)
+        if body.get("max_tokens", 1) is None:
+            body.pop("max_tokens")
     except ValueError:
         return reject(400, "Expected model, messages and stream=true")
     return Relay(request.app.state, body, row, start)

@@ -20,6 +20,7 @@ services:
       API_KEY: ${API_KEY:?Set API_KEY}
       POLICY: ${POLICY:-least-connections}
       CACHE: ${CACHE:-1}
+      MONITOR: ${MONITOR:-1}
       W1_URL: http://w1:8000
       W2_URL: http://w2:8000
       W3_URL: http://w3:8000

@@ -27,7 +27,7 @@ def record(row, start):
     requests.labels(str(row["status"])).inc()
     cache.labels(row["cache"]).inc()
     for k, h in hist.items():
-        if row.get(k) != None:
+        if row.get(k) is not None:
             h.observe(row[k])
     with log.open("a", encoding="utf8") as f:
         f.write(json.dumps(row) + "\n")

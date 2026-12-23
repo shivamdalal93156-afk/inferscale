@@ -54,7 +54,7 @@ class Relay(Response):
                 run.cancel()
             try:
                 await run
-            except (asyncio.CancelledError, OSError):
+            except asyncio.CancelledError, OSError:
                 pass
             finally:
                 metrics.record(self.row, self.start)
@@ -144,7 +144,7 @@ class Relay(Response):
                                 if k:
                                     state.cache[k] = chunks
                                 return
-            except (httpx.HTTPError, Broken, ValueError, TypeError, AttributeError):
+            except httpx.HTTPError, Broken, ValueError, TypeError, AttributeError:
                 w.failures += 1
                 if started:
                     row["status"] = "interrupted"

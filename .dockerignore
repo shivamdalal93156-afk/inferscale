@@ -1,4 +1,7 @@
 *
+!gateway
+!mock_worker
+!config
 !gateway/**
 !mock_worker/**
 !config/**
