@@ -1,14 +1,33 @@
-import asyncio, csv, json, sys, time, tempfile, subprocess, platform, statistics
+import asyncio
+import csv
+import json
+import os
+import platform
+import statistics
+import subprocess
+import sys
+import tempfile
+import time
 from pathlib import Path
+
 import httpx
+
 from cluster import Cluster
 
 root = Path(__file__).parent
 quick = "--quick" in sys.argv
-out = root / ("preview" if quick else "results")
-out.mkdir(exist_ok=True)
+out = root / ("preview" if quick else os.getenv("RESULTS_DIR", "results"))
+out.mkdir(exist_ok=True, parents=True)
 clock = time.monotonic
-commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+try:
+    commit = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"],
+        cwd=root.parent,
+        text=True,
+        stderr=subprocess.DEVNULL,
+    ).strip()
+except FileNotFoundError, subprocess.CalledProcessError:
+    commit = "no local Git revision"
 policies = ["round-robin", "least-connections"]
 
 

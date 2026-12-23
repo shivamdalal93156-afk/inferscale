@@ -1,5 +1,9 @@
-import os, time, json, itertools
+import itertools
+import json
+import os
+import time
 from pathlib import Path
+
 from locust import HttpUser, task
 
 prompts = json.loads(

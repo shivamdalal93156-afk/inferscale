@@ -1,5 +1,11 @@
-import os, sys, subprocess, time, secrets, httpx
+import os
+import secrets
+import subprocess
+import sys
+import time
 from contextlib import contextmanager
+
+import httpx
 
 
 class Cluster:
@@ -50,7 +56,7 @@ class Cluster:
                     if time.monotonic() > end:
                         raise RuntimeError("Startup timed out")
                     for i in list(pending):
-                        if self.processes[i].poll() != None:
+                        if self.processes[i].poll() is not None:
                             raise RuntimeError(f"Process {i} exited")
                         try:
                             if c.get(self.url(i) + "/health").is_success:

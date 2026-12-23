@@ -5,3 +5,5 @@ __pycache__/
 logs/
 .pytest_cache/
 .ruff_cache/
+benchmarks/preview/
+benchmarks/my-runs/

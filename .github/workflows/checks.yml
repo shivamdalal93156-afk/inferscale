@@ -1,0 +1,22 @@
+name: Gateway checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: python -m pip install -r requirements.txt
+      - run: ruff check .
+      - run: python -m pytest -q
+      - name: Compose smoke test
+        run: |
+          export API_KEY="$(python -c 'import secrets; print(secrets.token_hex())')"
+          docker compose up --build -d
+          curl --retry 20 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8000/health
+          sh scripts/smoke_test.sh | grep -F '[DONE]'
+          docker compose down
